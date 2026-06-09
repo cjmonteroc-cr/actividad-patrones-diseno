@@ -1,28 +1,38 @@
 package patterns.creational
 
-interface ProductoPendienteFactoryMethod {
+interface Producto {
     fun descripcion(): String
 }
 
-abstract class TallerPendiente {
+abstract class Taller {
     fun prepararPedido(): String {
-        val producto = crearProductoPendiente()
+        val producto = crearProducto()
         return "Pedido preparado para ${producto.descripcion()}"
     }
 
-    protected open fun crearProductoPendiente(): ProductoPendienteFactoryMethod {
-        // TODO: reemplaza este método por un verdadero método fábrica abstracto.
-        return object : ProductoPendienteFactoryMethod {
-            override fun descripcion(): String = "producto temporal"
-        }
+    protected abstract fun crearProducto(): Producto
+}
+
+class ProductoLocal : Producto {
+    override fun descripcion(): String {
+        return "producto local"
+    }
+}
+
+class TallerLocal : Taller() {
+    override fun crearProducto(): Producto {
+        return ProductoLocal()
     }
 }
 
 class FactoryMethodDemo {
     fun ejecutar(): String {
-        // TODO: crea un creador concreto y úsalo desde aquí.
-        return TallerLocal().prepararPedido()
+        val taller: Taller = TallerLocal()
+        return taller.prepararPedido()
     }
 }
 
-class TallerLocal : TallerPendiente()
+fun main() {
+    val demo = FactoryMethodDemo()
+    println(demo.ejecutar())
+}
